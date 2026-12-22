@@ -253,7 +253,7 @@ if(['#install','#updates','#faq'].includes(location.hash))location.replace('brav
 <script>
 {
 // จำนวนดาวน์โหลดแยกตามเกมจาก GitHub Releases: แท็ก heartgold* = HeartGold ที่เหลือ = Bravely Default
-const KEY='kpd-downloads',read=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+const KEY='kpd-downloads-2',read=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
 const show=c=>{
   for(const e of document.querySelectorAll('[data-count]')){
     const n=c[e.dataset.count];
@@ -265,9 +265,10 @@ const show=c=>{
 };
 const old=read();
 if(old)show(old);
-if(!old||Date.now()-old.at>6e5)fetch('https://api.github.com/repos/kpd-translate/kpd-translate.github.io/releases?per_page=100')
+// ดึงยอดใหม่ทุกครั้งที่เปิดหน้า ค่าที่จำไว้ใช้แสดงระหว่างรอ หรือเมื่อ GitHub ไม่ตอบ
+fetch('https://api.github.com/repos/kpd-translate/kpd-translate.github.io/releases?per_page=100')
 .then(r=>{if(!r.ok)throw r.status;return r.json()}).then(rs=>{
-  const c={at:Date.now(),bravely:0,heartgold:0,link:''};
+  const c={bravely:0,heartgold:0,link:''};
   for(const r of rs){
     const hg=r.tag_name.startsWith('heartgold');
     for(const a of r.assets||[])c[hg?'heartgold':'bravely']+=a.download_count||0;
