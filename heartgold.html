@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://github.com https://release-assets.githubusercontent.com https://objects.githubusercontent.com; form-action 'none'; base-uri 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:">
 <title>Pokémon HeartGold แปลไทย | KPD อยากจะแปล</title>
 <meta name="description" content="ลงแพตช์แปลไทย Pokémon HeartGold ได้ในเบราว์เซอร์ เลือก ROM ของคุณเอง ไฟล์ไม่ถูกอัปโหลดออกจากเครื่อง แจกฟรี">
 <meta property="og:title" content="Pokémon HeartGold แปลไทย | KPD อยากจะแปล">
@@ -95,7 +95,7 @@ footer .wrap{padding-top:36px;padding-bottom:36px;display:flex;flex-direction:co
 <small id="need">หรือลากไฟล์มาวางตรงนี้ · ใช้ Pokémon HeartGold ฉบับ USA</small>
 </label>
 <div class="state" id="state" role="status" hidden></div>
-<p class="note">ไฟล์ของคุณไม่ถูกอัปโหลดไปไหน ทุกขั้นตอนทำในเครื่องคุณเอง และไฟล์ต้นฉบับไม่ถูกแก้ไข</p>
+<p class="note">ไฟล์ของคุณไม่ถูกอัปโหลดไปไหน ทุกขั้นตอนทำในเครื่องคุณเอง และไฟล์ต้นฉบับไม่ถูกแก้ไข เว็บนับแค่จำนวนครั้งที่ดาวน์โหลด</p>
 </div>
 </div>
 
@@ -306,6 +306,13 @@ let busy=false,worker=null,url=null;
 const STAGE={read:'กำลังเปิดไฟล์',check:'กำลังตรวจ ROM ต้นฉบับ',patch:'กำลังลงแพตช์',verify:'กำลังตรวจไฟล์ที่ได้'};
 const show=(cls,...kids)=>{box.className='state '+cls;box.replaceChildren(...kids);box.hidden=false};
 const save=(href,name)=>{const a=el('a');a.href=href;a.download=name;document.body.append(a);a.click();a.remove()};
+// นับการดาวน์โหลดด้วยการเรียกไฟล์เล็ก ๆ ใน GitHub Releases หนึ่งครั้งต่อการเปิดหน้า ไม่ส่งข้อมูลของผู้ใช้
+let counted=false;
+const count=()=>{
+  if(counted||location.hostname!=='kpd-translate.github.io')return;
+  counted=true;
+  fetch('https://github.com/kpd-translate/kpd-translate.github.io/releases/download/heartgold/heartgold-count.txt',{mode:'no-cors',cache:'no-store',credentials:'omit',keepalive:true}).catch(()=>{});
+};
 const again=()=>{const b=el('button','เลือกไฟล์อื่น','btn ghost');b.type='button';b.onclick=()=>{reset();input.click()};return b};
 const end=()=>{busy=false;worker?.terminate();worker=null;input.value=''};
 const reset=()=>{end();box.hidden=true;drop.hidden=false;if(url)URL.revokeObjectURL(url);url=null};
@@ -349,7 +356,7 @@ function start(file){
         if(m.done){
           end();url=URL.createObjectURL(m.done);
           const a=el('a','ดาวน์โหลด HeartGold_TH.nds','btn gold'),row=el('div','','row');
-          a.href=url;a.download='HeartGold_TH.nds';row.append(a,again());
+          a.href=url;a.download='HeartGold_TH.nds';a.onclick=count;row.append(a,again());
           show('good',el('h3','ลงแพตช์เสร็จแล้ว'),el('p','ตรวจแล้วไฟล์ถูกต้องครบถ้วน กดดาวน์โหลดเพื่อบันทึกลงเครื่อง'),row,el('p','SHA1: '+m.sha1,'sha'));
           return;
         }
@@ -367,7 +374,7 @@ addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
 addEventListener('dragleave',e=>{if(!e.relatedTarget)drop.classList.remove('over')});
 addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');if(!busy)start(e.dataTransfer.files[0])});
 addEventListener('beforeunload',e=>{if(busy)e.preventDefault()});
-$('raw').onclick=()=>{const u=URL.createObjectURL(new Blob([patchBytes()]));save(u,'HeartGold_TH.xdelta');setTimeout(()=>URL.revokeObjectURL(u),60000)};
+$('raw').onclick=()=>{const u=URL.createObjectURL(new Blob([patchBytes()]));save(u,'HeartGold_TH.xdelta');count();setTimeout(()=>URL.revokeObjectURL(u),60000)};
 }
 </script>
 </body>

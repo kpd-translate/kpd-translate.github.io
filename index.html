@@ -133,7 +133,9 @@ body{overflow-x:clip}
 .game .chip{font-size:13px;padding:2px 10px}
 .game h3{font-weight:500;font-size:20px;line-height:1.35}
 .game p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-.game .btn{margin-top:auto;align-self:flex-start;padding:9px 20px;font-size:16px}
+.act{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.act small{color:var(--soft);font-size:15px}
+.game .btn{padding:9px 20px;font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip.ver{border-color:var(--lav);color:var(--lav);font-weight:600}
 .ghead{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center;padding-top:48px}
@@ -199,7 +201,7 @@ if(['#install','#updates','#faq'].includes(location.hash))location.replace('brav
 <div class="chips"><span class="chip">PC</span><span class="chip">RPG</span><span class="chip ver">เวอร์ชัน 2.1</span></div>
 <h3>Bravely Default Flying Fairy HD Remaster</h3>
 <p>แปลใหม่ทั้งเกมจากภาษาญี่ปุ่น ทั้งบทพูด ซับคัทซีน และเมนู</p>
-<a class="btn btn-gold" href="bravely.html">ดาวน์โหลดและวิธีลง</a>
+<div class="act"><a class="btn btn-gold" href="bravely.html">ดาวน์โหลดและวิธีลง</a><small data-count="bravely" hidden></small></div>
 </div>
 </article>
 <article class="card game" id="heartgold">
@@ -208,7 +210,7 @@ if(['#install','#updates','#faq'].includes(location.hash))location.replace('brav
 <div class="chips"><span class="chip">Nintendo DS</span><span class="chip">RPG</span></div>
 <h3>Pokémon HeartGold</h3>
 <p>แปลใหม่ทั้งเกมจากภาษาญี่ปุ่น ลงแพตช์กับ ROM ฉบับ USA ของคุณในหน้าเว็บได้เลย</p>
-<a class="btn btn-gold" href="heartgold.html">ไปหน้าลงแพตช์</a>
+<div class="act"><a class="btn btn-gold" href="heartgold.html">ไปหน้าลงแพตช์</a><small data-count="heartgold" hidden></small></div>
 </div>
 </article>
 </div>
@@ -248,5 +250,33 @@ if(['#install','#updates','#faq'].includes(location.hash))location.replace('brav
 <div style="display:flex;flex-wrap:wrap;gap:18px"><a href="https://www.facebook.com/profile.php?id=61596770005964">เพจ Facebook</a><a href="#top">กลับขึ้นด้านบน</a></div>
 </div>
 </footer>
+<script>
+{
+// จำนวนดาวน์โหลดแยกตามเกมจาก GitHub Releases: แท็ก heartgold* = HeartGold ที่เหลือ = Bravely Default
+const KEY='kpd-downloads',read=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+const show=c=>{
+  for(const e of document.querySelectorAll('[data-count]')){
+    const n=c[e.dataset.count];
+    if(n>0){e.textContent='ดาวน์โหลดแล้ว '+n.toLocaleString('th-TH')+' ครั้ง';e.hidden=false}
+  }
+  // ปุ่มดาวน์โหลด Bravely ต้องไม่ชี้ไปที่ release ของเกมอื่น
+  const a=document.querySelector('a[href$="/releases/latest"]');
+  if(a&&c.link)a.href=c.link;
+};
+const old=read();
+if(old)show(old);
+if(!old||Date.now()-old.at>6e5)fetch('https://api.github.com/repos/kpd-translate/kpd-translate.github.io/releases?per_page=100')
+.then(r=>{if(!r.ok)throw r.status;return r.json()}).then(rs=>{
+  const c={at:Date.now(),bravely:0,heartgold:0,link:''};
+  for(const r of rs){
+    const hg=r.tag_name.startsWith('heartgold');
+    for(const a of r.assets||[])c[hg?'heartgold':'bravely']+=a.download_count||0;
+    if(!hg&&!r.prerelease&&!r.draft&&!c.link)c.link=r.html_url;
+  }
+  show(c);
+  try{localStorage.setItem(KEY,JSON.stringify(c))}catch{}
+}).catch(()=>{});
+}
+</script>
 </body>
 </html>

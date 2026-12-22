@@ -133,7 +133,9 @@ body{overflow-x:clip}
 .game .chip{font-size:13px;padding:2px 10px}
 .game h3{font-weight:500;font-size:20px;line-height:1.35}
 .game p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
-.game .btn{margin-top:auto;align-self:flex-start;padding:9px 20px;font-size:16px}
+.act{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.act small{color:var(--soft);font-size:15px}
+.game .btn{padding:9px 20px;font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip.ver{border-color:var(--lav);color:var(--lav);font-weight:600}
 .ghead{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center;padding-top:48px}
@@ -183,7 +185,7 @@ body{overflow-x:clip}
 <div class="dl"><a class="btn btn-gold" href="https://github.com/kpd-translate/kpd-translate.github.io/releases/latest">ดาวน์โหลด · ชื่อตามญี่ปุ่น</a><small>แนะนำ · ทิซ อานิเอส ริงอาเบล อิเดีย</small></div>
 <div class="dl"><span class="btn btn-off" aria-disabled="true">ชื่อตามอังกฤษ · Coming Soon</span><small>Tiz Agnès Ringabel Edea</small></div>
 </div>
-<small id="dlcount" style="color:var(--dim)" hidden></small>
+<small data-count="bravely" style="color:var(--dim)" hidden></small>
 </div>
 <img src="cover-bravely.jpg" alt="ปกเกม Bravely Default Flying Fairy HD Remaster" width="640" height="960">
 </div>
@@ -298,9 +300,32 @@ body{overflow-x:clip}
 </div>
 </footer>
 <script>
-fetch('https://api.github.com/repos/kpd-translate/kpd-translate.github.io/releases?per_page=100')
-.then(r=>r.ok?r.json():[]).then(rs=>{let n=0;for(const r of rs)for(const a of (r.assets||[]))n+=a.download_count||0;
-if(n>0){const e=document.getElementById('dlcount');e.textContent='ดาวน์โหลดแล้ว '+n.toLocaleString('th-TH')+' ครั้ง (รวมทุกเวอร์ชัน)';e.hidden=false}}).catch(()=>{});
+{
+// จำนวนดาวน์โหลดแยกตามเกมจาก GitHub Releases: แท็ก heartgold* = HeartGold ที่เหลือ = Bravely Default
+const KEY='kpd-downloads',read=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+const show=c=>{
+  for(const e of document.querySelectorAll('[data-count]')){
+    const n=c[e.dataset.count];
+    if(n>0){e.textContent='ดาวน์โหลดแล้ว '+n.toLocaleString('th-TH')+' ครั้ง';e.hidden=false}
+  }
+  // ปุ่มดาวน์โหลด Bravely ต้องไม่ชี้ไปที่ release ของเกมอื่น
+  const a=document.querySelector('a[href$="/releases/latest"]');
+  if(a&&c.link)a.href=c.link;
+};
+const old=read();
+if(old)show(old);
+if(!old||Date.now()-old.at>6e5)fetch('https://api.github.com/repos/kpd-translate/kpd-translate.github.io/releases?per_page=100')
+.then(r=>{if(!r.ok)throw r.status;return r.json()}).then(rs=>{
+  const c={at:Date.now(),bravely:0,heartgold:0,link:''};
+  for(const r of rs){
+    const hg=r.tag_name.startsWith('heartgold');
+    for(const a of r.assets||[])c[hg?'heartgold':'bravely']+=a.download_count||0;
+    if(!hg&&!r.prerelease&&!r.draft&&!c.link)c.link=r.html_url;
+  }
+  show(c);
+  try{localStorage.setItem(KEY,JSON.stringify(c))}catch{}
+}).catch(()=>{});
+}
 </script>
 </body>
 </html>
