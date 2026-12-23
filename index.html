@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KPD อยากจะแปล | เกมแปลไทย แจกฟรี</title>
-<meta name="description" content="รวมเกมแปลไทยจากต้นฉบับภาษาญี่ปุ่นโดยเพจ KPD อยากจะแปล: Bravely Default Flying Fairy HD Remaster และ Pokémon HeartGold แจกฟรี">
+<meta name="description" content="รวมเกมแปลไทยจากต้นฉบับภาษาญี่ปุ่นโดยเพจ KPD อยากจะแปล: Bravely Default Flying Fairy HD Remaster, Pokémon HeartGold และ Pokémon SoulSilver แจกฟรี">
 <meta property="og:title" content="KPD อยากจะแปล | เกมแปลไทย แจกฟรี">
-<meta property="og:description" content="รวมเกมแปลไทยจากต้นฉบับภาษาญี่ปุ่นโดยเพจ KPD อยากจะแปล: Bravely Default Flying Fairy HD Remaster และ Pokémon HeartGold แจกฟรี">
+<meta property="og:description" content="รวมเกมแปลไทยจากต้นฉบับภาษาญี่ปุ่นโดยเพจ KPD อยากจะแปล: Bravely Default Flying Fairy HD Remaster, Pokémon HeartGold และ Pokémon SoulSilver แจกฟรี">
 <meta property="og:image" content="assets/banner.jpg">
 <link rel="icon" href="assets/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -126,16 +126,16 @@ footer img{width:56px;height:56px;border-radius:50%;object-fit:cover}
 body{overflow-x:clip}
 .menu a[aria-current]{color:var(--gold)}
 .menu a.btn,.menu a.btn:hover{border-radius:999px;background:var(--gold);color:var(--bg)}
-.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.game{display:flex;gap:20px;padding:16px}
-.game>img{flex:none;width:152px;height:190px;border-radius:12px;display:block;object-fit:cover}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.game{display:flex;gap:16px;padding:14px}
+.game>img{flex:none;width:128px;height:160px;border-radius:12px;display:block;object-fit:cover}
 .game .in{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
 .game .chip{font-size:13px;padding:2px 10px}
 .game h3{font-weight:500;font-size:20px;line-height:1.35}
 .game p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
 .act{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
 .act small{color:var(--soft);font-size:15px}
-.game .btn{padding:9px 20px;font-size:16px}
+.game .btn{padding:9px 18px;font-size:16px;white-space:nowrap}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip.ver{border-color:var(--lav);color:var(--lav);font-weight:600}
 .ghead{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center;padding-top:48px}
@@ -152,7 +152,7 @@ body{overflow-x:clip}
 .old{display:flex;flex-direction:column;gap:14px}
 .old summary{cursor:pointer;font-weight:600;padding:8px 0}
 .old .item{margin-top:14px}
-@media (max-width:1000px){.games{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1120px){.games{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:760px){.ghead img{max-width:220px}.game{gap:14px;padding:12px}.game>img{width:112px;height:140px}.hero-btns{min-width:0}.hero-btns .btn{padding:14px 10px}.ghead{grid-template-columns:minmax(0,1fr)}.ghead{padding-top:28px;gap:28px}.done .chapters{grid-template-columns:repeat(2,minmax(0,1fr))}.menu a{padding:8px 9px}}
 </style>
 </head>
@@ -213,6 +213,15 @@ if(['#install','#updates','#faq'].includes(location.hash))location.replace('brav
 <div class="act"><a class="btn btn-gold" href="heartgold.html">ไปหน้าลงแพตช์</a><small data-count="heartgold" hidden></small></div>
 </div>
 </article>
+<article class="card game" id="soulsilver">
+<img src="card-soulsilver.jpg" alt="ปกเกม Pokémon SoulSilver" width="400" height="500">
+<div class="in">
+<div class="chips"><span class="chip">Nintendo DS</span><span class="chip">RPG</span></div>
+<h3>Pokémon SoulSilver</h3>
+<p>แปลใหม่ทั้งเกมจากภาษาญี่ปุ่น ลงแพตช์กับ ROM ฉบับ USA ของคุณในหน้าเว็บได้เลย</p>
+<div class="act"><a class="btn btn-gold" href="soulsilver.html">ไปหน้าลงแพตช์</a><small data-count="soulsilver" hidden></small></div>
+</div>
+</article>
 </div>
 </section>
 
@@ -252,7 +261,7 @@ if(['#install','#updates','#faq'].includes(location.hash))location.replace('brav
 </footer>
 <script>
 {
-// จำนวนดาวน์โหลดแยกตามเกมจาก GitHub Releases: แท็ก heartgold* = HeartGold ที่เหลือ = Bravely Default
+// จำนวนดาวน์โหลดแยกตามเกมจาก GitHub Releases: แท็ก heartgold* และ soulsilver* เป็นของภาคนั้น ที่เหลือ = Bravely Default
 const KEY='kpd-downloads-2',read=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
 const show=c=>{
   for(const e of document.querySelectorAll('[data-count]')){
@@ -268,11 +277,11 @@ if(old)show(old);
 // ดึงยอดใหม่ทุกครั้งที่เปิดหน้า ค่าที่จำไว้ใช้แสดงระหว่างรอ หรือเมื่อ GitHub ไม่ตอบ
 fetch('https://api.github.com/repos/kpd-translate/kpd-translate.github.io/releases?per_page=100')
 .then(r=>{if(!r.ok)throw r.status;return r.json()}).then(rs=>{
-  const c={bravely:0,heartgold:0,link:''};
+  const c={bravely:0,heartgold:0,soulsilver:0,link:''};
   for(const r of rs){
-    const hg=r.tag_name.startsWith('heartgold');
-    for(const a of r.assets||[])c[hg?'heartgold':'bravely']+=a.download_count||0;
-    if(!hg&&!r.prerelease&&!r.draft&&!c.link)c.link=r.html_url;
+    const k=['heartgold','soulsilver'].find(g=>r.tag_name.startsWith(g))||'bravely';
+    for(const a of r.assets||[])c[k]+=a.download_count||0;
+    if(k==='bravely'&&!r.prerelease&&!r.draft&&!c.link)c.link=r.html_url;
   }
   show(c);
   try{localStorage.setItem(KEY,JSON.stringify(c))}catch{}
