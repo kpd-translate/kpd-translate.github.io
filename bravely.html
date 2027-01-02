@@ -303,7 +303,7 @@ body{overflow-x:clip}
 </footer>
 <script>
 {
-// จำนวนดาวน์โหลดแยกตามเกมจาก GitHub Releases: แท็ก heartgold* soulsilver* platinum* crystal* เป็นของภาคนั้น ที่เหลือ = Bravely Default
+// จำนวนดาวน์โหลดแยกตามเกมจาก GitHub Releases: แท็ก heartgold* soulsilver* platinum* emerald* crystal* เป็นของภาคนั้น ที่เหลือ = Bravely Default
 const KEY='kpd-downloads-2',read=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
 const show=c=>{
   for(const e of document.querySelectorAll('[data-count]')){
@@ -319,9 +319,9 @@ if(old)show(old);
 // ดึงยอดใหม่ทุกครั้งที่เปิดหน้า ค่าที่จำไว้ใช้แสดงระหว่างรอ หรือเมื่อ GitHub ไม่ตอบ
 fetch('https://api.github.com/repos/kpd-translate/kpd-translate.github.io/releases?per_page=100')
 .then(r=>{if(!r.ok)throw r.status;return r.json()}).then(rs=>{
-  const c={bravely:0,heartgold:0,soulsilver:0,platinum:0,crystal:0,link:''};
+  const c={bravely:0,heartgold:0,soulsilver:0,platinum:0,emerald:0,crystal:0,link:''};
   for(const r of rs){
-    const k=['heartgold','soulsilver','platinum','crystal'].find(g=>r.tag_name.startsWith(g))||'bravely';
+    const k=['heartgold','soulsilver','platinum','emerald','crystal'].find(g=>r.tag_name.startsWith(g))||'bravely';
     for(const a of r.assets||[])c[k]+=a.download_count||0;
     if(k==='bravely'&&!r.prerelease&&!r.draft&&!c.link)c.link=r.html_url;
   }
